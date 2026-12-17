@@ -1,0 +1,869 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>CollabSpace | Work Together. Work Smarter.</title>
+
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="admin-dashboard.css">
+    </head>
+
+    <body>
+
+    <div class="app-shell auth-mode">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">C</div>
+                <div>
+                    <strong>CollabSpace</strong>
+                    <small>TEAM WORKSPACE</small>
+                </div>
+            </div>
+
+            <div class="side-label">WORKSPACE</div>
+
+            <nav id="navigation">
+
+                <button class="nav-link active" data-page="dashboard">
+                    ▦ <span>Dashboard</span>
+                </button>
+
+                <button class="nav-link" data-page="employees">
+                    ♙ <span>Employees</span>
+                </button>
+
+                <button class="nav-link" data-page="projects">
+                    ▣ <span>Projects</span>
+                </button>
+
+                <button class="nav-link" data-page="team-health">
+    ◈ <span>Team Health Intelligence</span>
+</button>
+
+                <button class="nav-link" data-page="tasks">
+                    ☑ <span>Tasks</span>
+                </button>
+
+                <button class="nav-link" data-page="recommendations">
+                    ✧ <span>Workload optimizer</span>
+                </button>
+
+                <button class="nav-link" data-page="queries">
+                    ▤ <span>HR / Salary queries</span>
+                </button>
+
+                <button class="nav-link admin-nav" data-page="super-admin">
+                    ◈ <span>Platform overview</span>
+                </button>
+
+                <button class="nav-link admin-nav" data-page="admin-users">
+                    ♙ <span>User management</span>
+                </button>
+
+                <button class="nav-link admin-nav" data-page="admin-audit">
+                    ▤ <span>Audit logs</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="status-dot"></div>
+                <span>Connected to workspace</span>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">COLLABORATION HUB</span>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+
+                <div class="top-actions">
+
+                    <span class="api-state" id="apiState">
+                        Checking API…
+                    </span>
+
+                    <div class="notification-wrap">
+                        <button class="notification-bell" id="notificationBell" type="button" aria-label="Notifications">
+                            ♢ <span class="notification-count hidden" id="notificationCount">0</span>
+                        </button>
+                        <div class="notification-panel hidden" id="notificationPanel">
+                            <div class="notification-panel-head">
+                                <strong>Notifications</strong>
+                                <button type="button" class="text-button" id="markAllNotifications">Mark all read</button>
+                            </div>
+                            <div id="notificationList" class="notification-list">
+                                <p class="notification-empty">No notifications yet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="avatar" id="userAvatar">G</div>
+
+                    <button class="text-button hidden" id="logoutBtn">
+                        Sign out
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- AUTHENTICATION -->
+            <section id="authView" class="auth-wrap hidden">
+
+                <div class="auth-card">
+
+                    <div class="brand-mark large">C</div>
+
+                    <h2>Welcome to CollabSpace</h2>
+
+                    <p>One workspace for better teamwork.</p>
+
+                    <div class="tabs">
+
+                        <button class="tab active" data-auth="login">
+                            Sign in
+                        </button>
+
+                        <button class="tab" data-auth="register">
+                            Create account
+                        </button>
+
+                    </div>
+
+                    <form id="authForm">
+
+                        <div id="nameField" class="field hidden">
+
+                            <label>Full name</label>
+
+                            <input
+                                name="fullName"
+                                placeholder="Your name"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>Email address</label>
+
+                            <input
+                                name="email"
+                                type="email"
+                                required
+                                placeholder="you@example.com"
+                            >
+
+                        </div>
+
+                        <div class="field">
+
+                            <label>Password</label>
+
+                            <input
+                                name="password"
+                                type="password"
+                                minlength="6"
+                                required
+                                placeholder="At least 6 characters"
+                            >
+
+                        </div>
+
+                        <button
+                            class="primary full"
+                            type="submit"
+                            id="authSubmit"
+                        >
+                            Sign in
+                        </button>
+
+                        <p class="form-message" id="authMessage"></p>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- APPLICATION CONTENT -->
+            <section id="contentView" class="hidden">
+
+                <!-- DASHBOARD -->
+                <div id="dashboardPage" class="page">
+
+                    <div class="welcome-row">
+
+                        <div>
+                            <h2>Good work starts with a clear plan.</h2>
+                            <p>Here's what's happening across your workspace.</p>
+                        </div>
+
+                        <span class="date-pill" id="todayDate"></span>
+
+                    </div>
+
+
+                    <!-- SUMMARY CARDS -->
+                    <div class="stats-grid">
+
+                        <article class="stat-card">
+
+                            <span class="stat-icon purple">♙</span>
+
+                            <span class="stat-label">TEAM MEMBERS</span>
+
+                            <strong id="employeeCount">0</strong>
+
+                            <small>People in workspace</small>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <span class="stat-icon blue">▣</span>
+
+                            <span class="stat-label">ACTIVE PROJECTS</span>
+
+                            <strong id="projectCount">0</strong>
+
+                            <small>Projects tracked</small>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <span class="stat-icon green">☑</span>
+
+                            <span class="stat-label">TOTAL TASKS</span>
+
+                            <strong id="taskCount">0</strong>
+
+                            <small>Tasks across projects</small>
+
+                        </article>
+
+
+                        <article class="stat-card">
+
+                            <span class="stat-icon orange">▤</span>
+
+                            <span class="stat-label">OPEN QUERIES</span>
+
+                            <strong id="queryCount">0</strong>
+
+                            <small>Awaiting HR response</small>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- WORKSPACE OVERVIEW -->
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Workspace overview</h3>
+                                <p>Latest projects and tasks from your team</p>
+                            </div>
+
+                            <button class="outline" data-goto="projects">
+                                View projects →
+                            </button>
+
+                        </div>
+
+                        <div id="overviewList" class="empty-state">
+                            No projects yet. Add your first project to get started.
+                        </div>
+
+                    </div>
+
+
+                    <!-- WORKLOAD ANALYTICS -->
+                    <section
+                        class="analytics-section"
+                        id="workloadAnalytics"
+                    >
+
+                        <div class="section-head">
+
+                            <div>
+                                <h2>Workload Analytics</h2>
+                                <p>
+                                    Monitor employee workload and resource availability.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- ANALYTICS CARDS -->
+                        <div class="analytics-cards">
+
+                            <article class="analytics-card">
+
+                                <span class="stat-label">
+                                    AVERAGE WORKLOAD
+                                </span>
+
+                                <h2 id="averageWorkload">0%</h2>
+
+                                <small>Across all employees</small>
+
+                            </article>
+
+
+                            <article class="analytics-card">
+
+                                <span class="stat-label">
+                                    OVERLOADED
+                                </span>
+
+                                <h2 id="overloadedCount">0</h2>
+
+                                <small>Above 80% workload</small>
+
+                            </article>
+
+
+                            <article class="analytics-card">
+
+                                <span class="stat-label">
+                                    BALANCED
+                                </span>
+
+                                <h2 id="balancedCount">0</h2>
+
+                                <small>40–80% workload</small>
+
+                            </article>
+
+
+                            <article class="analytics-card">
+
+                                <span class="stat-label">
+                                    AVAILABLE
+                                </span>
+
+                                <h2 id="availableCount">0</h2>
+
+                                <small>Below 40% workload</small>
+
+                            </article>
+
+                        </div>
+
+
+                        <!-- EMPLOYEE WORKLOAD COMPARISON -->
+                        <div class="panel analytics-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <h3>Employee Workload Comparison</h3>
+                                    <p>
+                                        Workload distribution across your team.
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            <div id="workloadList">
+                                <div class="empty-state">
+                                    Loading workload analytics...
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- EMPLOYEES -->
+                <div id="employeesPage" class="page hidden">
+
+                    <div class="section-head">
+
+                        <div>
+                            <h2>Employee directory</h2>
+                            <p>Manage people, skills and workload capacity.</p>
+                        </div>
+
+                        <button class="primary" id="addEmployeeBtn">
+                            ＋ Add employee
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="toolbar">
+
+                            <input
+                                id="employeeSearch"
+                                placeholder="Search employees…"
+                            >
+
+                        </div>
+
+                        <div class="table-wrap">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>EMPLOYEE</th>
+                                        <th>DEPARTMENT</th>
+                                        <th>SKILLS</th>
+                                        <th>WORKLOAD</th>
+                                        <th>STATUS</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="employeeRows"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECTS -->
+                <div id="projectsPage" class="page hidden">
+
+                    <div class="section-head">
+
+                        <div>
+                            <h2>Projects</h2>
+                            <p>Plan work and keep delivery on track.</p>
+                        </div>
+
+                        <button class="primary" id="addProjectBtn">
+                            ＋ New project
+                        </button>
+
+                    </div>
+
+                    <div id="projectCards" class="cards-grid"></div>
+
+                </div>
+
+
+                <!-- TASKS -->
+                <div id="tasksPage" class="page hidden">
+
+                    <div class="section-head">
+
+                        <div>
+                            <h2>Task board</h2>
+                            <p>Assign responsibilities and track progress.</p>
+                        </div>
+
+                        <button class="primary" id="addTaskBtn">
+                            ＋ Create task
+                        </button>
+
+                    </div>
+                    <!-- KANBAN TASK BOARD -->
+    <div class="kanban-section">
+
+
+        <div class="kanban-board" id="kanbanBoard">
+
+            <div class="kanban-column" data-status="TODO">
+                <div class="kanban-heading">
+                    <h3>To Do</h3>
+                    <span id="todoCount">0</span>
+                </div>
+                <div class="kanban-cards" id="todoTasks"></div>
+            </div>
+
+            <div class="kanban-column" data-status="IN_PROGRESS">
+                <div class="kanban-heading">
+                    <h3>In Progress</h3>
+                    <span id="progressCount">0</span>
+                </div>
+                <div class="kanban-cards" id="progressTasks"></div>
+            </div>
+
+            <div class="kanban-column" data-status="REVIEW">
+                <div class="kanban-heading">
+                    <h3>Review</h3>
+                    <span id="reviewCount">0</span>
+                </div>
+                <div class="kanban-cards" id="reviewTasks"></div>
+            </div>
+
+            <div class="kanban-column" data-status="DONE">
+                <div class="kanban-heading">
+                    <h3>Done</h3>
+                    <span id="doneCount">0</span>
+                </div>
+                <div class="kanban-cards" id="doneTasks"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+                    <div class="panel">
+
+
+                        <div class="table-wrap">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>TASK</th>
+                                        <th>PROJECT</th>
+                                        <th>ASSIGNEE</th>
+                                        <th>PRIORITY</th>
+                                        <th>STATUS</th>
+                                        <th>DUE DATE</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="taskRows"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WORKLOAD OPTIMIZER -->
+                <div id="recommendationsPage" class="page hidden">
+
+                    <div class="section-head">
+
+                        <div>
+                            <h2>Workload optimizer</h2>
+                            <p>
+                                Find team members based on skill fit and available capacity.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="panel optimizer">
+
+                        <label>
+                            Required skills (comma-separated)
+                        </label>
+
+                        <div class="search-line">
+
+                            <input
+                                id="skillInput"
+                                placeholder="e.g. Java, MySQL, Spring Boot"
+                            >
+
+                            <button class="primary" id="recommendBtn">
+                                Find members
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="recommendationResults"
+                            class="results-hint"
+                        >
+                            Enter the skills needed for a task to see recommendations.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HR QUERIES -->
+                <div id="queriesPage" class="page hidden">
+
+                    <div class="section-head">
+
+                        <div>
+                            <h2>HR & salary queries</h2>
+                            <p>Submit and track employee support requests.</p>
+                        </div>
+
+                        <button class="primary" id="addQueryBtn">
+                            ＋ New query
+                        </button>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="table-wrap">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>EMPLOYEE</th>
+                                        <th>CATEGORY</th>
+                                        <th>SUBJECT</th>
+                                        <th>DATE</th>
+                                        <th>STATUS</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="queryRows"></tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- SUPER ADMIN PLATFORM OVERVIEW -->
+                <div id="super-adminPage" class="page hidden">
+                    <div class="admin-welcome">
+                        <div>
+                            <span class="eyebrow">SYSTEM CONTROL CENTER</span>
+                            <h2>Platform overview</h2>
+                            <p>Monitor users, projects, tasks and platform activity.</p>
+                        </div>
+                        <button class="outline" type="button" onclick="loadAdminOverview()">↻ Refresh</button>
+                    </div>
+                    <div class="admin-stats-grid">
+                        <article class="admin-stat-card"><span>Total users</span><strong id="adminTotalUsers">—</strong><small>Registered accounts</small></article>
+                        <article class="admin-stat-card"><span>Active users</span><strong id="adminActiveUsers">—</strong><small>Currently enabled</small></article>
+                        <article class="admin-stat-card"><span>Inactive users</span><strong id="adminInactiveUsers">—</strong><small>Disabled accounts</small></article>
+                        <article class="admin-stat-card"><span>Projects</span><strong id="adminTotalProjects">—</strong><small>Across the platform</small></article>
+                        <article class="admin-stat-card"><span>Total tasks</span><strong id="adminTotalTasks">—</strong><small>Tracked tasks</small></article>
+                        <article class="admin-stat-card"><span>Completed tasks</span><strong id="adminCompletedTasks">—</strong><small>Marked as done</small></article>
+                    </div>
+                    <div class="admin-two-column">
+                        <section class="panel admin-role-panel">
+                            <div class="panel-heading"><div><h3>Account distribution</h3><p>Users grouped by platform role.</p></div></div>
+                            <div id="adminRoleBreakdown" class="admin-role-list"><p class="empty-state">Loading account distribution…</p></div>
+                        </section>
+                        <section class="panel admin-quick-panel">
+                            <div class="panel-heading"><div><h3>Administration</h3><p>Quick access to platform controls.</p></div></div>
+                            <button class="admin-quick-link" type="button" data-goto="admin-users"><span>♙</span><span><strong>Manage users</strong><small>Update roles and account status</small></span><b>→</b></button>
+                            <button class="admin-quick-link" type="button" data-goto="admin-audit"><span>▤</span><span><strong>Review audit logs</strong><small>Inspect administrative activity</small></span><b>→</b></button>
+                            <button class="admin-quick-link" type="button" data-goto="team-health"><span>◈</span><span><strong>Team health intelligence</strong><small>Review workload and skill gaps</small></span><b>→</b></button>
+                        </section>
+                    </div>
+                </div>
+
+                <!-- SUPER ADMIN USER MANAGEMENT -->
+                <div id="admin-usersPage" class="page hidden">
+                    <div class="section-head">
+                        <div><h2>User management</h2><p>Manage platform access, roles and account status.</p></div>
+                        <button class="outline" type="button" onclick="loadAdminUsers()">↻ Refresh users</button>
+                    </div>
+                    <div class="panel">
+                        <div class="toolbar">
+                            <input id="adminUserSearch" type="search" placeholder="Search by name, email or role…">
+                            <span class="admin-table-note" id="adminUserCount">Loading users…</span>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-users-table">
+                                <thead><tr><th>USER</th><th>ROLE</th><th>ACCOUNT</th><th>ACTIONS</th></tr></thead>
+                                <tbody id="adminUserRows"><tr><td colspan="4">Loading users…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p class="admin-security-note">Security: the system prevents deactivating your own account or removing the last active Super Admin.</p>
+                </div>
+
+                <!-- SUPER ADMIN AUDIT LOGS -->
+                <div id="admin-auditPage" class="page hidden">
+                    <div class="section-head">
+                        <div><h2>Audit logs</h2><p>Review administrative actions recorded by CollabSpace.</p></div>
+                        <button class="outline" type="button" onclick="loadAdminAuditLogs()">↻ Refresh logs</button>
+                    </div>
+                    <div class="panel">
+                        <div class="table-wrap">
+                            <table class="admin-audit-table">
+                                <thead><tr><th>TIME</th><th>PERFORMED BY</th><th>ACTION</th><th>ENTITY</th><th>DESCRIPTION</th></tr></thead>
+                                <tbody id="adminAuditRows"><tr><td colspan="5">Loading audit logs…</td></tr></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEAM HEALTH INTELLIGENCE -->
+<div id="team-healthPage" class="page hidden">
+
+    <div class="section-head">
+        <div>
+            <h2>Team Health Intelligence</h2>
+            <p>Monitor workload, deadlines and team skill coverage.</p>
+        </div>
+
+        <button class="outline" onclick="loadTeamHealth()">
+            ↻ Refresh analysis
+        </button>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="stats-grid">
+
+        <article class="stat-card">
+            <span class="stat-label">TOTAL EMPLOYEES</span>
+            <strong id="healthEmployees">0</strong>
+            <small>Employees analyzed</small>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">CRITICAL WORKLOAD</span>
+            <strong id="healthCritical">0</strong>
+            <small>90% workload or above</small>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">HIGH WORKLOAD</span>
+            <strong id="healthHigh">0</strong>
+            <small>70–89% workload</small>
+        </article>
+
+        <article class="stat-card">
+            <span class="stat-label">OVERDUE TASKS</span>
+            <strong id="healthOverdue">0</strong>
+            <small>Past deadline</small>
+        </article>
+
+    </div>
+
+    <!-- WORKLOAD RISKS -->
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Workload Risk Analysis</h3>
+                <p>Employees requiring workload attention.</p>
+            </div>
+        </div>
+
+        <div id="healthWorkloadList" class="empty-state">
+            Loading workload analysis...
+        </div>
+    </div>
+
+    <!-- DEADLINE RISKS -->
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Deadline Risk Tracker</h3>
+                <p>Overdue and approaching deadlines.</p>
+            </div>
+        </div>
+
+        <div id="healthDeadlineList" class="empty-state">
+            Loading deadline analysis...
+        </div>
+    </div>
+
+    <!-- SKILL GAPS -->
+    <div class="panel">
+        <div class="panel-heading">
+            <div>
+                <h3>Skill Gap Analysis</h3>
+                <p>Required skills missing from assigned employees' profiles.</p>
+            </div>
+        </div>
+
+        <div id="healthSkillList" class="empty-state">
+            Loading skill gap analysis...
+        </div>
+    </div>
+
+</div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD / EDIT MODAL -->
+    <div class="modal hidden" id="modal">
+
+        <div class="modal-card">
+
+            <div class="modal-head">
+
+                <h3 id="modalTitle">Add item</h3>
+
+                <button class="icon-button" id="closeModal">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="dataForm">
+
+                <div id="formFields" class="form-grid"></div>
+
+                <div class="modal-actions">
+
+                    <button
+                        type="button"
+                        class="outline"
+                        id="cancelModal"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary">
+                        Save
+                    </button>
+
+                </div>
+
+                <p class="form-message" id="modalMessage"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+
+    <script src="app.js"></script>
+
+    </body>
+    </html>
